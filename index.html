@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Портфолио Hig — кейсы, постеры, CGI, анимация</title>
+<style>
+:root{
+  --bg:#0e1116; --card:#151a21; --muted:#9aa4b2; --text:#e6edf3; --brand:#6ea8fe; --chip:#2b3441;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#18202c 0%, transparent 60%), radial-gradient(1000px 500px at 90% -20%, #1e2230 0%, transparent 60%), var(--bg); color:var(--text);}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:32px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.nav a{margin-left:16px;color:var(--muted)}
+h1{
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height:1.1;margin:16px 0 8px;
+}
+p.lead{max-width:780px;color:#c6d1de;margin:0 0 24px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,#1a222d 0%, #12171e 100%);border:1px solid #202736;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.thumb{width:100%;height:220px;display:flex;align-items:center;justify-content:center;background:#0f1319;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;} /* ничего не обрезаем */
+.card .body{padding:14px 16px 18px}
+.title{font-weight:700;margin:0 0 8px}
+.meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+.badge{display:inline-block;background:var(--chip);border:1px solid #2f3a4a;color:#b9c3d1;font-size:12px;padding:5px 10px;border-radius:999px}
+.button{display:inline-block;margin-top:12px;background:linear-gradient(180deg,#3459df,#2948c7);color:#fff;padding:9px 14px;border-radius:10px}
+
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:18px;z-index:1000}
+.modal[open]{display:flex}
+.modal .panel{width:min(1100px,96vw);max-height:92vh;background:#0f141b;border:1px solid #202736;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1fr 320px}
+@media (max-width:900px){.modal .panel{grid-template-columns:1fr}}
+.viewer{background:#0a0d12;display:flex;align-items:center;justify-content:center;padding:14px}
+.viewer img, .viewer video{max-width:100%;max-height:86vh;object-fit:contain}
+.sidebar{padding:14px 16px 18px;border-left:1px solid #202736;overflow:auto}
+.sidebar h3{margin:6px 0 10px}
+.close{position:absolute;top:14px;right:14px;background:#0f141b;border:1px solid #2a3342;color:#cdd6e3;border-radius:10px;padding:8px 12px;cursor:pointer}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.gallery img{height:auto;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid #283243;cursor:pointer;opacity:.9}
+.gallery img:hover{opacity:1}
+.section-title{margin:34px 0 16px;color:#d4def0}
+video{width:100%;border-radius:12px;border:1px solid #283243;background:#000}
+
+
+.soft-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 24px}
+.soft-list .badge{background:var(--chip);border:1px solid #2e3643}
+
+.viewer img, .viewer video{max-width:100%;max-height:86vh;object-fit:contain}
+</style>
+<script>
+function openModal(id, initial=0){
+  const m = document.getElementById(id);
+  m.setAttribute('open','');
+  const lazyImgs = [...m.querySelectorAll('.viewer img[data-src]')];
+  const vids = [...m.querySelectorAll('.viewer video')];
+  lazyImgs.forEach(el=>{ el.src = el.dataset.src; });
+  vids.forEach(v=>{ try{ v.pause(); v.currentTime=0; }catch(e){} });
+  show(m, initial);
+}
+function closeModal(id){document.getElementById(id).removeAttribute('open')}
+function show(modal,idx){
+  const items = [...modal.querySelectorAll('.viewer img, .viewer video')];
+  items.forEach((el,i)=>{
+    el.style.display = i===idx?'block':'none';
+    if(el.tagName==='VIDEO'){
+      if(i===idx){ try{ el.play(); }catch(e){} } else { try{ el.pause(); }catch(e){} }
+    }
+  });
+  modal.dataset.idx = idx;
+}
+function thumbClick(modalId, i){ const m = document.getElementById(modalId); show(m, i); }
+</script>
+<meta content="Портфолио: постеры, CGI, композиции и анимация. Кейсы, процесс и контакты." name="description"/><meta content="#0e1116" name="theme-color"/><meta content="dark" name="color-scheme"/><meta content="website" property="og:type"/><meta content="Портфолио Hig — кейсы, постеры, CGI, анимация" property="og:title"/><meta content="Портфолио: постеры, CGI, композиции и анимация. Кейсы, процесс и контакты." property="og:description"/><meta content="assets/images/lycoris_girl_field.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="Портфолио Hig — кейсы, постеры, CGI, анимация" name="twitter:title"/><meta content="Портфолио: постеры, CGI, композиции и анимация. Кейсы, процесс и контакты." name="twitter:description"/><meta content="assets/images/lycoris_girl_field.jpg" name="twitter:image"/><link as_="image" href="assets/images/lycoris_girl_field.jpg" imagesizes="100vw" rel="preload"/></head>
+<body>
+<div class="container">
+<div class="header">
+<div>
+<div class="badge">Akimov Alexey / Hig</div>
+<h1>Визуальные истории: концепт‑арт, CGI и инфографика</h1>
+<p class="lead">Соединяю художественную подачу и понятную структуру: от концепт‑артов и промо‑постеров до инфографики и CGI‑сцен.</p><section><h2 class="section-title">Софт</h2><div class="soft-list"><span class="badge">Blender</span><span class="badge">Photoshop</span><span class="badge">Substance</span><span class="badge">After Effects</span></div></section>
+</div>
+<div class="badge">Контакты: <a href="mailto:higdisign11@gmail.com">higdisign11@gmail.com</a> · <a href="https://t.me/higstochkoi">Telegram</a> · <a href="https://higdesign.artstation.com" target="_blank">ArtStation</a></div>
+</div>
+<h2 class="section-title">Кейсы</h2>
+<div class="grid">
+<div class="card">
+<div class="thumb"><img alt="The Whisper Of Lycoris" decoding="async" fetchpriority="high" height="1152" loading="lazy" src="assets/images/lycoris_cover_new.jpg" width="2048"/></div>
+<div class="body">
+<div class="title">The Whisper Of Lycoris</div>
+<div class="meta">Атмосферный CGI‑кейс о красном ликорисе.</div>
+<div class="badge">Кейс</div>
+<a class="button" href="javascript:void(0)" onclick="openModal('modal_lycoris',0)">Открыть</a>
+</div>
+</div>
+<div class="card">
+<div class="thumb"><img alt="Blade of the Blue Sky" decoding="async" height="1536" loading="lazy" src="assets/images/blade_cover_new.jpg" width="2048"/></div>
+<div class="body">
+<div class="title">Blade of the Blue Sky</div>
+<div class="meta">Дизайн‑кейс предмета: промо + инфографика.</div>
+<div class="badge">Кейс</div>
+<a class="button" href="javascript:void(0)" onclick="openModal('modal_blade',0)">Открыть</a>
+</div>
+</div>
+<div class="card">
+<div class="thumb"><img alt="Broken Toy" decoding="async" height="2048" loading="lazy" src="assets/images/broken_cover.jpg" width="1452"/></div>
+<div class="body">
+<div class="title">Broken Toy</div>
+<div class="meta">Концепт о трещинах памяти и утраченной невинности.</div>
+<div class="badge">Кейс</div>
+<a class="button" href="javascript:void(0)" onclick="openModal('modal_broken',0)">Открыть</a>
+</div>
+</div>
+<div class="card">
+<div class="thumb"><img alt="System Failure" decoding="async" height="2048" loading="lazy" src="assets/images/sys_cover.jpg" width="1488"/></div>
+<div class="body">
+<div class="title">System Failure</div>
+<div class="meta">Киберпанковая серия «сбой системы».</div>
+<div class="badge">Кейс</div>
+<a class="button" href="javascript:void(0)" onclick="openModal('modal_system',0)">Открыть</a>
+</div>
+</div>
+<div class="card">
+<div class="thumb"><img alt="The Getting Rid Of Regrets" decoding="async" height="2048" loading="lazy" src="assets/images/regrets_cover.jpg" width="1755"/></div>
+<div class="body">
+<div class="title">The Getting Rid Of Regrets</div>
+<div class="meta">Серия с мечом как символом избавления.</div>
+<div class="badge">Кейс</div>
+<a class="button" href="javascript:void(0)" onclick="openModal('modal_regrets',0)">Открыть</a>
+</div>
+</div>
+</div><h2 class="section-title">Постеры / Арты</h2><div class="grid"><div class="card"><div class="thumb"><img alt="Betrayal" decoding="async" height="1152" loading="lazy" src="assets/images/betrayal.jpg" width="2048"/></div><div class="body"><div class="title">Betrayal</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-betrayal',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="The Lost Treasure" decoding="async" height="1152" loading="lazy" src="assets/images/lost_treasure.png" width="2048"/></div><div class="body"><div class="title">The Lost Treasure</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-the-lost-treasure',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="Amulet “Lucky”" decoding="async" height="2048" loading="lazy" src="assets/images/amulet.png" width="1777"/></div><div class="body"><div class="title">Amulet “Lucky”</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-amulet-lucky',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="Prototype “Hors”" decoding="async" height="2048" loading="lazy" src="assets/images/hors.png" width="2048"/></div><div class="body"><div class="title">Prototype “Hors”</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-prototype-hors',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="A Moment of Dreams" decoding="async" height="640" loading="lazy" src="assets/images/moment_dreams.jpg" width="640"/></div><div class="body"><div class="title">A Moment of Dreams</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-a-moment-of-dreams',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="Cycle" decoding="async" height="2048" loading="lazy" src="assets/images/cycle.png" width="2048"/></div><div class="body"><div class="title">Cycle</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-cycle',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="Trick or Treat" decoding="async" height="1350" loading="lazy" src="assets/images/trick.jpg" width="1080"/></div><div class="body"><div class="title">Trick or Treat</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-trick-or-treat',0)">Открыть</a></div><div class="card"><div class="thumb"><img alt="Angel of bloodshed" decoding="async" height="1125" loading="lazy" src="assets/images/angel.jpg" width="1750"/></div><div class="body"><div class="title">Angel of bloodshed</div><div class="meta">Постер / арт</div></div><a class="button" href="javascript:void(0)" onclick="openModal('modal-poster-angel-of-bloodshed',0)">Открыть</a></div></div><h2 class="section-title">Анимации</h2><div class="grid"><div class="card"><div class="body"><div class="title">The Getting Rid Of Regrets</div></div><video controls="True" src="assets/videos/720p_The_Getting_Rid_Of_Regrets.mp4"></video></div><div class="card"><div class="body"><div class="title">Ascendant Trials</div></div><video controls="" src="assets/videos/720p_Ascendant_Trials.mp4"></video></div><div class="card"><div class="body"><div class="title">Running through the skies</div></div><video controls="" src="assets/videos/720p_running_through_the_skies.mp4"></video></div><div class="card"><div class="body"><div class="title">Concept teaser Fortuna</div></div><video controls="" src="assets/videos/720p_teaser_story_stalker_fortuna (1).mp4"></video></div><div class="card"><div class="body"><div class="title">Airness (glass logo)</div></div><video controls="" src="assets/videos/bezfoNVK.mp4"></video></div></div>
+<div aria-label="Просмотр изображения" aria-modal="true" class="modal" id="modal_lycoris" onclick="if(event.target===this)closeModal('modal_lycoris')" role="dialog">
+<div class="panel">
+<button class="close" onclick="closeModal('modal_lycoris')">Закрыть</button>
+<div class="viewer"><img alt="The Whisper Of Lycoris 1" data-src="assets/images/lycoris_cover_new.jpg" decoding="async" loading="lazy"/><img alt="The Whisper Of Lycoris 2" data-src="assets/images/lycoris_flower_paper.jpg" decoding="async" loading="lazy"/><img alt="The Whisper Of Lycoris 3" data-src="assets/images/lycoris_flower_hand.jpg" decoding="async" loading="lazy"/><img alt="The Whisper Of Lycoris 4" data-src="assets/images/lycoris_girl_field_new.jpg" decoding="async" loading="lazy"/></div>
+<div class="sidebar">
+<div class="badge">Кейс</div>
+<h3>The Whisper Of Lycoris</h3>
+<p style="color:#c6d1de">Атмосферный CGI‑кейс о красном ликорисе.</p>
+<h4>Галерея</h4>
+<div class="gallery"><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_lycoris',0)" src="assets/images/lycoris_cover_new.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_lycoris',1)" src="assets/images/lycoris_flower_paper.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_lycoris',2)" src="assets/images/lycoris_flower_hand.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_lycoris',3)" src="assets/images/lycoris_girl_field_new.jpg" style="height:auto"/></div>
+</div>
+</div>
+</div>
+<div class="modal" id="modal_blade" onclick="if(event.target===this)closeModal('modal_blade')">
+<div class="panel">
+<button class="close" onclick="closeModal('modal_blade')">Закрыть</button>
+<div class="viewer"><img alt="Blade of the Blue Sky - Girl" src="assets/images/blade_cover_girl.jpg"/><img alt="Blade of the Blue Sky - Features" src="assets/images/blade_features.jpg"/><img alt="Blade of the Blue Sky - Stone" src="assets/images/blade_in_stone.jpg"/></div>
+<div class="sidebar">
+<div class="badge">Кейс</div>
+<h3>Blade of the Blue Sky</h3>
+<p style="color:#c6d1de">Дизайн‑кейс предмета: промо, инфографика и концепт.</p>
+<h4>Галерея</h4>
+<div class="gallery"><img alt="Blade girl" onclick="thumbClick('modal_blade',0)" src="assets/images/blade_cover_girl.jpg"/><img alt="Blade features" onclick="thumbClick('modal_blade',1)" src="assets/images/blade_features.jpg"/><img alt="Blade stone" onclick="thumbClick('modal_blade',2)" src="assets/images/blade_in_stone.jpg"/></div>
+</div>
+</div>
+</div>
+<div class="modal" id="modal_broken" onclick="if(event.target===this)closeModal('modal_broken')">
+<div class="panel">
+<button class="close" onclick="closeModal('modal_broken')">Закрыть</button>
+<div class="viewer"><img alt="Broken Toy 1" data-src="assets/images/broken_cover.jpg" decoding="async" loading="lazy"/><img alt="Broken Toy 2" data-src="assets/images/broken_portrait.jpg" decoding="async" loading="lazy"/></div>
+<div class="sidebar">
+<div class="badge">Кейс</div>
+<h3>Broken Toy</h3>
+<p style="color:#c6d1de">Концепт‑кейс о трещинах памяти и утраченной невинности.</p>
+<h4>Галерея</h4>
+<div class="gallery"><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_broken',0)" src="assets/images/broken_cover.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_broken',1)" src="assets/images/broken_portrait.jpg" style="height:auto"/></div>
+</div>
+</div>
+</div>
+<div class="modal" id="modal_system" onclick="if(event.target===this)closeModal('modal_system')">
+<div class="panel">
+<button class="close" onclick="closeModal('modal_system')">Закрыть</button>
+<div class="viewer"><img alt="System Failure 1" data-src="assets/images/sys_cover.jpg" decoding="async" loading="lazy"/><img alt="System Failure 2" data-src="assets/images/sys_extra.jpg" decoding="async" loading="lazy"/></div>
+<div class="sidebar">
+<div class="badge">Кейс</div>
+<h3>System Failure</h3>
+<p style="color:#c6d1de">Киберпанковая серия с тревожной атмосферой цифрового сбоя.</p>
+<h4>Галерея</h4>
+<div class="gallery"><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_system',0)" src="assets/images/sys_cover.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_system',1)" src="assets/images/sys_extra.jpg" style="height:auto"/></div>
+</div>
+</div>
+</div>
+<div class="modal" id="modal_regrets" onclick="if(event.target===this)closeModal('modal_regrets')">
+<div class="panel">
+<button class="close" onclick="closeModal('modal_regrets')">Закрыть</button>
+<div class="viewer"><video controls="" muted="" playsinline="" poster="assets/images/regrets_cover.jpg" preload="metadata" src="assets/videos/720p_The_Getting_Rid_Of_Regrets.mp4"></video><img alt="The Getting Rid Of Regrets 1" data-src="assets/images/regrets_cover.jpg" decoding="async" loading="lazy"/><img alt="The Getting Rid Of Regrets 2" data-src="assets/images/regrets_heart.jpg" decoding="async" loading="lazy"/><img alt="The Getting Rid Of Regrets 3" data-src="assets/images/regrets_sword.jpg" decoding="async" loading="lazy"/><img alt="The Getting Rid Of Regrets 4" data-src="assets/images/regrets_eyes.jpg" decoding="async" loading="lazy"/></div>
+<div class="sidebar">
+<div class="badge">Кейс</div>
+<h3>The Getting Rid Of Regrets</h3>
+<p style="color:#c6d1de">Серия с мечом как символом избавления от прошлого.</p>
+<h4>Галерея</h4>
+<div class="gallery"><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_regrets',0)" src="assets/images/regrets_cover.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_regrets',1)" src="assets/images/regrets_cover.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_regrets',2)" src="assets/images/regrets_heart.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_regrets',3)" src="assets/images/regrets_sword.jpg" style="height:auto"/><img alt="thumb" decoding="async" loading="lazy" onclick="thumbClick('modal_regrets',4)" src="assets/images/regrets_eyes.jpg" style="height:auto"/></div>
+</div>
+</div>
+</div>
+</div>
+<div aria-label="Betrayal" aria-modal="true" class="modal" id="modal-poster-betrayal" role="dialog"><div class="viewer"><img alt="Betrayal" src="assets/images/betrayal.jpg"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>Betrayal</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-betrayal')">Закрыть</a></aside></div><div aria-label="The Lost Treasure" aria-modal="true" class="modal" id="modal-poster-the-lost-treasure" role="dialog"><div class="viewer"><img alt="The Lost Treasure" src="assets/images/lost_treasure.png"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>The Lost Treasure</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-the-lost-treasure')">Закрыть</a></aside></div><div aria-label="Amulet “Lucky”" aria-modal="true" class="modal" id="modal-poster-amulet-lucky" role="dialog"><div class="viewer"><img alt="Amulet “Lucky”" src="assets/images/amulet.png"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>Amulet “Lucky”</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-amulet-lucky')">Закрыть</a></aside></div><div aria-label="Prototype “Hors”" aria-modal="true" class="modal" id="modal-poster-prototype-hors" role="dialog"><div class="viewer"><img alt="Prototype “Hors”" src="assets/images/hors.png"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>Prototype “Hors”</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-prototype-hors')">Закрыть</a></aside></div><div aria-label="A Moment of Dreams" aria-modal="true" class="modal" id="modal-poster-a-moment-of-dreams" role="dialog"><div class="viewer"><img alt="A Moment of Dreams" src="assets/images/moment_dreams.jpg"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>A Moment of Dreams</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-a-moment-of-dreams')">Закрыть</a></aside></div><div aria-label="Cycle" aria-modal="true" class="modal" id="modal-poster-cycle" role="dialog"><div class="viewer"><img alt="Cycle" src="assets/images/cycle.png"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>Cycle</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-cycle')">Закрыть</a></aside></div><div aria-label="Trick or Treat" aria-modal="true" class="modal" id="modal-poster-trick-or-treat" role="dialog"><div class="viewer"><img alt="Trick or Treat" src="assets/images/trick.jpg"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>Trick or Treat</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-trick-or-treat')">Закрыть</a></aside></div><div aria-label="Angel of bloodshed" aria-modal="true" class="modal" id="modal-poster-angel-of-bloodshed" role="dialog"><div class="viewer"><img alt="Angel of bloodshed" src="assets/images/angel.jpg"/></div><aside><div class="meta"><span class="badge">Постер</span></div><h3>Angel of bloodshed</h3><p>Полноразмерный просмотр постера.</p><a class="button" href="javascript:void(0)" onclick="closeModal('modal-poster-angel-of-bloodshed')">Закрыть</a></aside></div></body>
+</html>
